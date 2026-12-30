@@ -1,0 +1,287 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <model name="camera_gimbal">
+    <static>false</static>
+    <self_collide>false</self_collide>
+    <!--Faithful original 3D printed geometry: only three printed solids are visible. One of HolderL/HolderR is a handed alternative, not an extra bracket. No 20cm platform or added support hardware.-->
+    <link name="base_link">
+      <pose>0.0000000 0.0000000 0.0000000 0.0000000 0.0000000 0.0000000</pose>
+      <inertial>
+        <mass>0.027</mass>
+        <inertia>
+          <ixx>1.4e-05</ixx>
+          <iyy>1.4e-05</iyy>
+          <izz>2.1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="original_3d_printed_base">
+        <pose>0.0000000 0.0000000 0.0000000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <mesh>
+            <uri>model://camera_gimbal/meshes/original_base.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.8000000 0.1000000 0.1100000 1.0000000</ambient>
+          <diffuse>0.8000000 0.1000000 0.1100000 1.0000000</diffuse>
+        </material>
+      </visual>
+      <visual name="lower_SG90_servo">
+        <pose>0.0000000 0.0000000 0.0270000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.0228000 0.0122000 0.0285000</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.0700000 0.2600000 0.6400000 1.0000000</ambient>
+          <diffuse>0.0700000 0.2600000 0.6400000 1.0000000</diffuse>
+        </material>
+      </visual>
+      <visual name="lower_servo_top_cap">
+        <pose>0.0000000 0.0000000 0.0430000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.0230000 0.0130000 0.0035000</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.1000000 0.1200000 0.1700000 1.0000000</ambient>
+          <diffuse>0.1000000 0.1200000 0.1700000 1.0000000</diffuse>
+        </material>
+      </visual>
+      <visual name="lower_servo_output_shaft">
+        <pose>0.0000000 0.0000000 0.0480000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.0035</radius>
+            <length>0.0065</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.6800000 0.7200000 0.7800000 1.0000000</ambient>
+          <diffuse>0.6800000 0.7200000 0.7800000 1.0000000</diffuse>
+        </material>
+      </visual>
+      <collision name="base_collision">
+        <pose>0.0000000 0.0000000 0.0055000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.0380000 0.0390000 0.0110000</size>
+          </box>
+        </geometry>
+      </collision>
+    </link>
+    <link name="yaw_link">
+      <pose>0.0000000 0.0000000 0.0510000 0.0000000 0.0000000 0.0000000</pose>
+      <inertial>
+        <mass>0.02</mass>
+        <inertia>
+          <ixx>2.5e-05</ixx>
+          <iyy>2.6e-05</iyy>
+          <izz>2.9e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="ORIGINAL_holderR">
+        <pose>0.0000000 0.0000000 0.0000000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <mesh>
+            <uri>model://camera_gimbal/meshes/original_single_holder.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.8000000 0.1000000 0.1100000 1.0000000</ambient>
+          <diffuse>0.8000000 0.1000000 0.1100000 1.0000000</diffuse>
+        </material>
+      </visual>
+      <visual name="upper_SG90_servo">
+        <pose>0.0220000 0.0060000 0.0200000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.0230000 0.0122000 0.0285000</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.0700000 0.2600000 0.6400000 1.0000000</ambient>
+          <diffuse>0.0700000 0.2600000 0.6400000 1.0000000</diffuse>
+        </material>
+      </visual>
+      <visual name="upper_servo_top_cap">
+        <pose>0.0220000 0.0060000 0.0340000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.0240000 0.0130000 0.0035000</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.1000000 0.1200000 0.1700000 1.0000000</ambient>
+          <diffuse>0.1000000 0.1200000 0.1700000 1.0000000</diffuse>
+        </material>
+      </visual>
+      <visual name="upper_servo_output_shaft">
+        <pose>0.0260000 -0.0040000 0.0350000 1.5707963 0.0000000 0.0000000</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.0035</radius>
+            <length>0.013</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.6800000 0.7200000 0.7800000 1.0000000</ambient>
+          <diffuse>0.6800000 0.7200000 0.7800000 1.0000000</diffuse>
+        </material>
+      </visual>
+      <collision name="holder_collision">
+        <pose>0.0100000 -0.0070000 0.0210000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.0500000 0.0250000 0.0360000</size>
+          </box>
+        </geometry>
+      </collision>
+    </link>
+    <link name="camera_link">
+      <pose>0.0260000 -0.0140000 0.0860000 0.0000000 0.0000000 0.0000000</pose>
+      <inertial>
+        <mass>0.06</mass>
+        <inertia>
+          <ixx>4.6e-05</ixx>
+          <iyy>4.1e-05</iyy>
+          <izz>7.8e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="ORIGINAL_tilting_camera_tray">
+        <pose>0.0000000 0.0170000 -0.0140000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <mesh>
+            <uri>model://camera_gimbal/meshes/original_camera_tray.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.8000000 0.1000000 0.1100000 1.0000000</ambient>
+          <diffuse>0.8000000 0.1000000 0.1100000 1.0000000</diffuse>
+        </material>
+      </visual>
+      <visual name="uploaded_webcam_head">
+        <pose>0.0000000 0.0170000 0.0174000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <mesh>
+            <uri>model://camera_gimbal/meshes/webcam_head.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="camera_tray_collision">
+        <pose>0.0020000 0.0170000 0.0080000 0.0000000 0.0000000 0.0000000</pose>
+        <geometry>
+          <box>
+            <size>0.0450000 0.0700000 0.0240000</size>
+          </box>
+        </geometry>
+      </collision>
+      <sensor name="rgb_camera" type="camera">
+        <pose>0.0205000 0.0170000 0.0214000 0.0000000 0.0000000 0.0000000</pose>
+        <always_on>true</always_on>
+        <update_rate>20</update_rate>
+        <topic>/camera/image</topic>
+        <camera>
+          <horizontal_fov>1.0472</horizontal_fov>
+          <image>
+            <width>768</width>
+            <height>432</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.02</near>
+            <far>60</far>
+          </clip>
+        </camera>
+        <plugin name="GstCameraPlugin" filename="GstCameraPlugin">
+          <udp_host>127.0.0.1</udp_host>
+          <udp_port>5600</udp_port>
+          <use_basic_pipeline>true</use_basic_pipeline>
+          <use_cuda>false</use_cuda>
+          <use_vaapi>false</use_vaapi>
+          <image_topic>/camera/image</image_topic>
+          <enable_topic>/camera/image/enable_streaming</enable_topic>
+        </plugin>
+      </sensor>
+    </link>
+    <joint name="base_fixed" type="fixed">
+      <parent>world</parent>
+      <child>base_link</child>
+    </joint>
+    <joint name="yaw_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>yaw_link</child>
+      <pose relative_to="yaw_link">0 0 0 0 0 0</pose>
+      <axis>
+        <xyz>0.0000000 0.0000000 1.0000000</xyz>
+        <limit>
+          <lower>-1.5708</lower>
+          <upper>1.5708</upper>
+          <effort>2.0</effort>
+          <velocity>3.0</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.02</damping>
+          <friction>0.004</friction>
+        </dynamics>
+      </axis>
+    </joint>
+    <joint name="pitch_joint" type="revolute">
+      <parent>yaw_link</parent>
+      <child>camera_link</child>
+      <pose relative_to="camera_link">0 0 0 0 0 0</pose>
+      <axis>
+        <xyz>0.0000000 -1.0000000 0.0000000</xyz>
+        <limit>
+          <lower>-1.309</lower>
+          <upper>1.309</upper>
+          <effort>2.0</effort>
+          <velocity>3.0</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.02</damping>
+          <friction>0.004</friction>
+        </dynamics>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system"
+        name="gz::sim::systems::JointPositionController">
+
+	    <joint_name>yaw_joint</joint_name>
+
+	    <topic>/camera_gimbal/yaw_cmd</topic>
+
+	    <use_velocity_commands>true</use_velocity_commands>
+
+	    <cmd_max>1.0</cmd_max>
+
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system"
+        name="gz::sim::systems::JointPositionController">
+
+	    <joint_name>pitch_joint</joint_name>
+
+	    <topic>/camera_gimbal/pitch_cmd</topic>
+
+	    <use_velocity_commands>true</use_velocity_commands>
+
+	    <cmd_max>1.0</cmd_max>
+
+	</plugin>
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+      <joint_name>yaw_joint</joint_name>
+      <joint_name>pitch_joint</joint_name>
+    </plugin>
+  </model>
+</sdf>

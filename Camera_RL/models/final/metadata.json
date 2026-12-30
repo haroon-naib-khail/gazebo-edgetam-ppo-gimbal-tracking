@@ -1,0 +1,33 @@
+{
+  "stage": "ppo_pilot_training",
+  "source": "/media/data/Desktop/University_Porject/Camera_RL/models/ppo_yellow_motion_v10_critic_calibrated/20261210_103606_179416/ppo_sg90_yellow_motion_v10_critic_calibrated.zip",
+  "yaw_sign": -1,
+  "pitch_sign": -1,
+  "settle_ms": 0,
+  "reference_dt_s": 0.06,
+  "ppo_action_bounds": [
+    -1,
+    1
+  ],
+  "seed": 42,
+  "planned_steps": 4096,
+  "n_steps": 512,
+  "batch_size": 64,
+  "n_epochs": 3,
+  "learning_rate": 3e-05,
+  "clip_range": 0.1,
+  "target_kl": 0.02,
+  "gamma": 0.99,
+  "gae_lambda": 0.95,
+  "ent_coef": 0.0,
+  "vf_coef": 0.5,
+  "episode_max_steps": 512,
+  "max_lost_steps": 4,
+  "completed_steps": 4096,
+  "final_model": "ppo_camera_rl.zip",
+  "final_exploration_std": [
+    0.05000927299261093,
+    0.049955494701862335
+  ],
+  "original_final_model": "ppo_sg90_yellow_motion_v10_rl_final.zip"
+}

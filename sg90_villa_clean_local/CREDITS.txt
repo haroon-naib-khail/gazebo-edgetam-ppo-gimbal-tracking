@@ -1,0 +1,4 @@
+Original 3D-printed SG90 Servo 2-axis Gimbal by aanarcissus, Thingiverse design 2892903.
+Source: supplied user archive. The source README states Creative Commons Attribution–ShareAlike (CC BY-SA).
+Three unmodified source STL files in source_STL/. For Gazebo, the printed parts are reoriented into the assembled position and converted from mm to m. No added structural bracket or enlarged platform. HolderL and HolderR are alternative handed versions; this assembly uses HolderR.
+Webcam head mesh was extracted from the user's previously uploaded webcam.glb model. The source of the webcam material has separate terms that should be checked before redistribution.

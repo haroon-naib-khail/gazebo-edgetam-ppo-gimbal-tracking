@@ -1,0 +1,59 @@
+{
+  "stage": "behavioral_cloning_only",
+  "source": "/media/data/Desktop/University_Porject/Camera_RL/logs/step62/normalized_20261210_092558_steps.csv",
+  "samples": 2549,
+  "train_samples": 2038,
+  "heldout_samples": 511,
+  "heldout_episode": 5,
+  "heldout_mae": 0.001578077208250761,
+  "heldout_rmse": 0.0018933111568912864,
+  "synthetic_rmse": 0.01006576232612133,
+  "kp": 0.65,
+  "kd": 0.08,
+  "expert_action_cap": 0.5,
+  "ppo_action_bounds": [
+    -1,
+    1
+  ],
+  "yaw_sign": -1,
+  "pitch_sign": -1,
+  "settle_ms": 0,
+  "reference_dt_s": 0.06,
+  "seed": 42,
+  "batches": 3000,
+  "exploration_std": 0.05,
+  "critic": "offline_bias_calibrated",
+  "critic_calibration": {
+    "source_model": "/media/data/Desktop/University_Porject/Camera_RL/models/ppo_yellow_motion_v10/20261210_093324_880104/ppo_sg90_yellow_motion_v10_bc.zip",
+    "source_data": "/media/data/Desktop/University_Porject/Camera_RL/logs/step64/v10_bc_20261210_093600_steps.csv",
+    "train_episodes": [
+      1,
+      2,
+      3
+    ],
+    "heldout_episodes": [
+      4,
+      5
+    ],
+    "gamma": 0.99,
+    "horizon": 128,
+    "continuation": 108.6942572588837,
+    "bias_shift": 109.38215170429137,
+    "before": {
+      "rmse": 107.84410324147022,
+      "bias": 107.80740911061741,
+      "explained_variance": -0.006842946474163947
+    },
+    "after": {
+      "rmse": 3.22380967026651,
+      "bias": -1.5747395630032077,
+      "explained_variance": -0.006842855621808086
+    },
+    "constant": {
+      "rmse": 3.0519034401239824,
+      "bias": -1.2061305897271648,
+      "explained_variance": 0.0
+    },
+    "actor_max_difference": 0.0
+  }
+}

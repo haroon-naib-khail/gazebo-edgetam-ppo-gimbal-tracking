@@ -1,0 +1,24 @@
+# Local Python environment
+myenv/
+meenv/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local experiment archives and pre-restructure snapshots
+Camera_RL_Archive*/
+Camera_RL_PreStructure*/
+
+# Standalone legacy OpenCV gimbal controller (kept locally, not published)
+/opencv_gimbal_control.py
+/opencvgimbal.py
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Runtime outputs
+*.log

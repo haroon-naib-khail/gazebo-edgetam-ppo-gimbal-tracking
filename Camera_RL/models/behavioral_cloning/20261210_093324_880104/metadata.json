@@ -1,0 +1,26 @@
+{
+  "stage": "behavioral_cloning_only",
+  "source": "/media/data/Desktop/University_Porject/Camera_RL/logs/step62/normalized_20261210_092558_steps.csv",
+  "samples": 2549,
+  "train_samples": 2038,
+  "heldout_samples": 511,
+  "heldout_episode": 5,
+  "heldout_mae": 0.001578077208250761,
+  "heldout_rmse": 0.0018933111568912864,
+  "synthetic_rmse": 0.01006576232612133,
+  "kp": 0.65,
+  "kd": 0.08,
+  "expert_action_cap": 0.5,
+  "ppo_action_bounds": [
+    -1,
+    1
+  ],
+  "yaw_sign": -1,
+  "pitch_sign": -1,
+  "settle_ms": 0,
+  "reference_dt_s": 0.06,
+  "seed": 42,
+  "batches": 3000,
+  "exploration_std": 0.05,
+  "critic": "untrained"
+}
