@@ -1,6 +1,6 @@
 # Gazebo Camera Tracking with EdgeTAM and PPO
 
-`Camera_RL` is the main application folder for a simulation project that tracks a yellow balloon with an SG90 two-axis camera gimbal in Gazebo. EdgeTAM tracks the target in the camera stream. A Gymnasium environment converts the target position and motion into observations and rewards, and a PPO policy produces yaw and pitch actions.
+`Camera_RL` tracks a moving quadcopter drone in Gazebo with a simulated SG90 camera gimbal. EdgeTAM follows the drone in the camera feed, and a PPO policy adjusts the gimbal's yaw and pitch to keep the drone centered. Training uses a yellow balloon because its distinct color and simple shape make it easier to detect automatically.
 
 > **Repository layout:** the application uses the sibling folders `../sg90_villa_clean_local/`, `../EdgeTAM_Tracking_Only/`, and `../EdgeTAM_Official/`. Keep these folders beside `Camera_RL` and upload the enclosing project folder to GitHub. Uploading only `Camera_RL/` will omit the Gazebo world, tracker adapter, EdgeTAM source, and checkpoint that the code expects.
 
@@ -75,14 +75,14 @@ To stop automatically after a set time:
 python Camera_RL/run_camera_rl.py --seconds 60
 ```
 
-The demo loads `Camera_RL/models/final/ppo_camera_rl.zip` and runs the policy deterministically without updating it. In the video window, left-click the target to select it, right-click to clear the selection, and press `Q` or `Esc` to exit. EdgeTAM inference uses CUDA in this workflow. The same launcher is available as `./sg90_villa_clean_local/run_camera.sh`.
+The demo loads `Camera_RL/models/final/ppo_camera_rl.zip` and runs the policy deterministically. In the video window, left-click the orange or cyan quadcopter to start tracking it. Right-click to clear the selection. Press `Q` or `Esc` to exit. EdgeTAM inference uses CUDA in this workflow. The same launcher is available as `./sg90_villa_clean_local/run_camera.sh`.
 
 To preview the EdgeTAM mask without moving the gimbal, run `python EdgeTAM_Tracking_Only/track.py` from the enclosing project directory while Gazebo is running. Close the policy demo first so the preview can receive video on UDP port 5600.
 
 ## How it works
 
 1. Gazebo publishes the camera stream and provides yaw and pitch command topics for the gimbal.
-2. The frame receiver supplies fresh images to EdgeTAM. In the interactive demo, a user selects the initial target with the mouse. In the training environment, the tracker automatically searches for the yellow balloon.
+2. The frame receiver supplies fresh images to EdgeTAM. In the demo, a click on the quadcopter tells EdgeTAM what to follow. During training, a color detector finds the yellow balloon to initialize tracking automatically.
 3. The observation includes horizontal and vertical target-centering error, gimbal state, visibility, and normalized target motion.
 4. PPO produces bounded yaw and pitch actions. The action bridge maps these values to simulated gimbal commands.
 5. The Gymnasium environment calculates reward from tracking quality and actions. When the target is lost, movement is withheld; repeated lost frames end the episode.
@@ -134,7 +134,8 @@ Evaluation is deterministic and does not update the model. The interactive launc
 - **Gazebo does not start:** check that `gz sim` is installed and on `PATH`, and that the ArduPilot plugin path and Gazebo model resources are available.
 - **The camera receiver cannot open:** verify the world is running, camera streaming is enabled, UDP port 5600 is free, and OpenCV has GStreamer support. `./sg90_villa_clean_local/enable_stream.sh` enables the camera stream if needed.
 - **CUDA or EdgeTAM fails to load:** check the NVIDIA driver, CUDA-compatible PyTorch/TorchVision, EdgeTAM dependencies, and checkpoint path.
-- **No target is tracked:** the demo requires a left-click to initialize tracking. PPO training uses automatic yellow-balloon detection, so check balloon visibility and color in the camera view.
+- **The demo does not track the drone.** Left-click a visible quadcopter in the camera window to start tracking. If the tracker loses it, click the drone again once it comes into view.
+- **Training cannot acquire the balloon.** Check that the yellow balloon is visible in the camera feed so the automatic color detector can find it.
 - **Training cannot find the initialization model:** pass the behavioral-cloning checkpoint saved in step 1. The training command validates the initialization metadata.
 
 ## Attribution
